@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Doctor – Netzwerk-Diagnose für dein Zuhause</title>
+<meta name="description" content="Network Doctor misst dein Heimnetz deterministisch, versteht deinen Router ohne Zugangsdaten und liefert Befunde, die ihre Beweise nennen. Für iPhone und iPad. Bald im App Store.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f9f9;
+    --card: #ffffff;
+    --text: #16282c;
+    --muted: #56696d;
+    --border: #dbe5e6;
+    --accent: #0d707f;
+    --accent-contrast: #ffffff;
+    --accent-soft: #e2f0f1;
+    --evidence-bg: #f2f7f7;
+    --shadow: 0 1px 2px rgba(13, 40, 44, .05), 0 8px 24px rgba(13, 40, 44, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1517;
+      --card: #151f22;
+      --text: #e7eeef;
+      --muted: #9cadb0;
+      --border: #263639;
+      --accent: #5cbecb;
+      --accent-contrast: #06272c;
+      --accent-soft: #143439;
+      --evidence-bg: #11191c;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 66rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Top bar */
+  .topbar { display: flex; align-items: center; gap: .65rem; padding: 1.1rem 0; }
+  .logo {
+    width: 2rem; height: 2rem; border-radius: .55rem; flex: none;
+    background: var(--accent); display: grid; place-items: center;
+  }
+  .logo svg { display: block; }
+  .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; }
+  .topbar .soon { margin-left: auto; color: var(--muted); font-size: .9rem; }
+
+  /* Hero */
+  .hero { padding: 3.5rem 0 3rem; text-align: center; }
+  .hero .pill {
+    display: inline-block; font-size: .82rem; font-weight: 600;
+    color: var(--accent); background: var(--accent-soft);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: .3rem .85rem; margin-bottom: 1.4rem; letter-spacing: .02em;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 5.5vw, 3.1rem);
+    line-height: 1.15; letter-spacing: -.02em; font-weight: 800;
+    max-width: 44rem; margin: 0 auto;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .sub {
+    max-width: 40rem; margin: 1.25rem auto 0; color: var(--muted);
+    font-size: clamp(1rem, 2.2vw, 1.15rem);
+  }
+  .meta { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+  .meta span {
+    font-size: .85rem; color: var(--muted);
+    border: 1px solid var(--border); background: var(--card);
+    border-radius: 999px; padding: .28rem .8rem;
+  }
+  .meta span strong { color: var(--text); font-weight: 600; }
+
+  /* Sections */
+  section { padding: 3rem 0; }
+  .section-head { max-width: 38rem; margin: 0 0 2rem; }
+  h2 { font-size: clamp(1.4rem, 3.2vw, 1.9rem); letter-spacing: -.015em; line-height: 1.25; }
+  .section-head p { color: var(--muted); margin-top: .6rem; }
+  .kicker {
+    display: block; font-size: .78rem; font-weight: 700; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: .55rem;
+  }
+
+  /* Feature cards with evidence */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.1rem; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 1rem; padding: 1.4rem; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: .8rem;
+  }
+  .card h3 { font-size: 1.12rem; letter-spacing: -.01em; }
+  .card > p { color: var(--muted); font-size: .95rem; flex: 1 0 auto; }
+  .evidence {
+    background: var(--evidence-bg); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: .65rem; padding: .85rem 1rem; font-size: .9rem;
+  }
+  .evidence .label {
+    font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--accent); display: block; margin-bottom: .3rem;
+  }
+  .evidence .finding { font-weight: 650; display: block; }
+  .evidence .data {
+    display: block; color: var(--muted); margin-top: .2rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .confidence {
+    display: inline-block; margin-top: .55rem; font-size: .75rem; font-weight: 600;
+    color: var(--accent); background: var(--accent-soft);
+    border-radius: 999px; padding: .12rem .6rem;
+  }
+
+  /* Router list */
+  .routers { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.1rem; }
+  .router {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 1rem; padding: 1.2rem 1.3rem;
+  }
+  .router h3 { font-size: 1rem; display: flex; align-items: center; gap: .5rem; }
+  .router h3::before {
+    content: ""; width: .5rem; height: .5rem; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+  .router p { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+  .footnote { color: var(--muted); font-size: .88rem; margin-top: 1.4rem; max-width: 44rem; }
+
+  /* Privacy */
+  .privacy {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 1.1rem; padding: 2rem; box-shadow: var(--shadow);
+  }
+  .privacy ul { list-style: none; margin-top: 1.2rem; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+  .privacy li { display: flex; gap: .65rem; align-items: flex-start; font-size: .95rem; }
+  .privacy li::before {
+    content: "✓"; flex: none; width: 1.35rem; height: 1.35rem; border-radius: 50%;
+    background: var(--accent); color: var(--accent-contrast);
+    font-size: .8rem; font-weight: 700; display: grid; place-items: center; margin-top: .15rem;
+  }
+  .privacy li strong { display: block; }
+  .privacy li span { color: var(--muted); font-size: .9rem; }
+
+  /* FAQ */
+  .faq { max-width: 44rem; }
+  details {
+    border-bottom: 1px solid var(--border);
+    padding: .35rem 0;
+  }
+  details:first-of-type { border-top: 1px solid var(--border); }
+  summary {
+    cursor: pointer; list-style: none; display: flex; align-items: center; gap: .8rem;
+    font-weight: 600; padding: .8rem 0; font-size: 1rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; margin-left: auto; flex: none; color: var(--accent);
+    font-size: 1.3rem; font-weight: 400; line-height: 1;
+    transition: transform .15s ease;
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); padding: 0 0 1rem; font-size: .95rem; max-width: 40rem; }
+
+  /* CTA + Footer */
+  .cta { text-align: center; padding: 3.5rem 0 4rem; }
+  .cta .soon-big {
+    display: inline-block; font-weight: 700; font-size: 1.05rem;
+    color: var(--accent); background: var(--accent-soft);
+    border: 1px solid var(--border); border-radius: 999px; padding: .6rem 1.5rem;
+  }
+  .cta p { color: var(--muted); margin-top: .9rem; font-size: .92rem; }
+
+  footer { border-top: 1px solid var(--border); padding: 2.2rem 0 3rem; }
+  footer .cols { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; }
+  footer .imprint { max-width: 30rem; }
+  footer h4 { font-size: .95rem; margin-bottom: .4rem; }
+  footer p, footer li { color: var(--muted); font-size: .88rem; }
+  .placeholder {
+    border: 1px dashed var(--border); border-radius: .6rem;
+    padding: .8rem 1rem; margin-top: .5rem; font-size: .85rem; color: var(--muted);
+  }
+  footer .legal { margin-top: 2rem; color: var(--muted); font-size: .82rem; }
+</style>
+</head>
+<body>
+
+<header class="wrap topbar">
+  <span class="logo" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9.5C8 4.8 16 4.8 21 9.5"/>
+      <path d="M6.5 13.2c3.2-2.9 7.8-2.9 11 0"/>
+      <path d="M9.5 16.5l1.8 1.8 3.4-3.6"/>
+    </svg>
+  </span>
+  <span class="brand">Network Doctor</span>
+  <span class="soon">Bald im App Store</span>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero wrap">
+    <span class="pill">Netzwerk-Diagnose für dein Zuhause</span>
+    <h1>Deine Leitung liefert&nbsp;100. Dein WLAN liefert&nbsp;<em>31</em>. Network&nbsp;Doctor sagt dir, warum.</h1>
+    <p class="sub">Deterministische Messungen statt Rätselraten: Network Doctor prüft dein Heimnetz, versteht deinen Router ohne Zugangsdaten und erklärt jeden Befund mit gemessenen Beweisen – in klarem Deutsch.</p>
+    <div class="meta">
+      <span><strong>iPhone &amp; iPad</strong> · iOS 18+</span>
+      <span><strong>Lokal &amp; privat</strong> · kein Konto, kein Tracking</span>
+      <span><strong>Router-Zugriff</strong> · strikt lesend</span>
+    </div>
+  </section>
+
+  <!-- Feature blocks -->
+  <section class="wrap" id="funktionen">
+    <div class="section-head">
+      <span class="kicker">Diagnose mit Beweisen</span>
+      <h2>Jeder Befund nennt seine Evidenz – und wie sicher er ist.</h2>
+      <p>Network Doctor liefert keine einzelne Zahl, sondern eine nachvollziehbare Diagnose. So sehen typische Befunde aus:</p>
+    </div>
+    <div class="cards">
+
+      <article class="card">
+        <h3>Misst, was Speedtests übersehen</h3>
+        <p>Leerlauf-Latenz, Latenz unter Last in beide Richtungen (Bufferbloat), Anfragenverluste, zeitlich begrenzte Sättigungsmessung für Download <em>und</em> Upload sowie serverunterstützte Pfad-MTU – erkennt Reduktionen durch DS-Lite oder PPPoE.</p>
+        <div class="evidence">
+          <span class="label">Gemessene Evidenz</span>
+          <span class="finding">Bufferbloat im Upload</span>
+          <span class="data">Latenz im Leerlauf 14 ms → unter Upload-Last 412 ms</span>
+          <span class="confidence">Konfidenz: hoch</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Kennt deine Leitung – ohne Zugangsdaten</h3>
+        <p>Erkennt FRITZ!Box, Telekom Speedport, Vodafone Station/EasyBox, O2 HomeBox und jeden UPnP-Router automatisch. Klassifiziert deinen Anschluss anhand der WAN-Adresse (nativer Dual Stack, DS-Lite, Carrier-Grade NAT oder Doppel-NAT) und vergleicht die Sync-Rate der Leitung mit dem gemessenen WLAN-Durchsatz.</p>
+        <div class="evidence">
+          <span class="label">Gemessene Evidenz</span>
+          <span class="finding">WLAN bremst die Leitung</span>
+          <span class="data">Leitung synchronisiert: 100 Mbit/s · WLAN am Messort: 31 Mbit/s</span>
+          <span class="confidence">Konfidenz: hoch</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Abhilfe mit Vorschau und Rückweg</h3>
+        <p>Geführte A/B-Tests grenzen die Ursache ein: WLAN gegen Mobilfunk (Heimnetz oder Provider?), hier gegen direkt neben dem Router (Abdeckung?). Jede vorgeschlagene Änderung hat eine Vorschau und einen Rückweg, wird explizit bestätigt und von der nächsten Messung überprüft: behoben, verbessert, unverändert oder verschlechtert. Die History bleibt lokal – mit Trends und Verlaufskurven pro Raum.</p>
+        <div class="evidence">
+          <span class="label">Gemessene Evidenz</span>
+          <span class="finding">Schwacher Mesh-Backhaul</span>
+          <span class="data">Repeater „Wohnzimmer“ via Powerline, Engpass 89 Mbit/s</span>
+          <span class="confidence">Konfidenz: mittel</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Router compatibility -->
+  <section class="wrap" id="router">
+    <div class="section-head">
+      <span class="kicker">Router-Intelligenz</span>
+      <h2>Versteht die Router, die in deutschen Wohnzimmern stehen.</h2>
+      <p>Ohne Zugangsdaten, ohne Einrichtung – und immer strikt lesend.</p>
+    </div>
+    <div class="routers">
+      <article class="router">
+        <h3>AVM FRITZ!Box</h3>
+        <p>Automatisch erkannt. Optional mit Zugangsdaten: Mesh-Topologie, welcher Repeater dein iPhone versorgt, Backhaul-Medium und Engpassrate (WLAN, Ethernet oder Powerline inkl. devolo), Erkennung von 100-Mbit-Kabeln, Kanalauslastung und Topologie-Schleifen.</p>
+      </article>
+      <article class="router">
+        <h3>Telekom Speedport</h3>
+        <p>Automatische Erkennung, Anschluss-Klassifizierung und Vergleich von Leitung und WLAN – ohne Zugangsdaten.</p>
+      </article>
+      <article class="router">
+        <h3>Vodafone Station / EasyBox</h3>
+        <p>Automatische Erkennung, Anschluss-Klassifizierung und Vergleich von Leitung und WLAN – ohne Zugangsdaten.</p>
+      </article>
+      <article class="router">
+        <h3>O2 HomeBox</h3>
+        <p>Automatische Erkennung, Anschluss-Klassifizierung und Vergleich von Leitung und WLAN – ohne Zugangsdaten.</p>
+      </article>
+      <article class="router">
+        <h3>Jeder UPnP-Router</h3>
+        <p>Auch unbekannte Modelle werden über UPnP erkannt und in die Diagnose einbezogen.</p>
+      </article>
+    </div>
+    <p class="footnote">Der Router-Zugriff ist strikt lesend – Network Doctor ändert keine Einstellung an deinem Router. Nicht in Version 1 enthalten: UniFi-, eero- und Deco-Systeme sowie eine Android-Version.</p>
+  </section>
+
+  <!-- Privacy -->
+  <section class="wrap" id="datenschutz">
+    <div class="privacy">
+      <span class="kicker">Datenschutz</span>
+      <h2>Deine Messdaten bleiben bei dir.</h2>
+      <ul>
+        <li><div><strong>Local-first</strong><span>Alle Messungen und die gesamte History werden ausschließlich lokal auf deinem Gerät gespeichert.</span></div></li>
+        <li><div><strong>Kein Konto, kein Tracking</strong><span>Keine Registrierung, keine Werbung, keine Drittanbieter-SDKs – mit Privacy-Manifest.</span></div></li>
+        <li><div><strong>Cloud-Analyse nur auf Wunsch</strong><span>Die optionale Analyse (Claude) ist standardmäßig aus, sendet weder Netzwerknamen noch Adressen – und die exakte Nutzlast kannst du vorab in der App einsehen.</span></div></li>
+        <li><div><strong>Export nur durch dich</strong><span>Support-Berichte verlassen das Gerät ausschließlich über das Teilen-Menü – du entscheidest, wohin.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap" id="faq">
+    <div class="section-head">
+      <span class="kicker">Häufige Fragen</span>
+      <h2>Kurz beantwortet.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Warum fragt die App nach der Standort-Berechtigung?</summary>
+        <p>iOS gibt den Namen des verbundenen WLANs (SSID) nur an Apps heraus, die eine Standort-Berechtigung besitzen – denn der WLAN-Name kann Rückschlüsse auf den Ort zulassen. Network Doctor nutzt die Berechtigung ausschließlich, um zu erkennen, in welchem WLAN gemessen wird, etwa für die Verlaufsdaten pro Netz. Die App zeichnet keine Ortsdaten auf und überträgt keine.</p>
+      </details>
+      <details>
+        <summary>Braucht Network Doctor die Zugangsdaten meines Routers?</summary>
+        <p>Nein. Router-Erkennung, Anschluss-Klassifizierung und der Vergleich von Leitung und WLAN funktionieren ohne Zugangsdaten. Wenn du eine FRITZ!Box besitzt, kannst du optional Zugangsdaten hinterlegen und erhältst zusätzliche Tiefen-Evidenz wie Mesh-Topologie, Backhaul-Engpässe und Kanalauslastung. Auch dann bleibt der Zugriff strikt lesend.</p>
+      </details>
+      <details>
+        <summary>Ändert die App etwas an meinem Router oder Netzwerk?</summary>
+        <p>Nein. Network Doctor liest nur. Vorgeschlagene Verbesserungen führst du selbst durch – jede hat eine Vorschau und einen Rückweg, wird explizit bestätigt und von der nächsten Messung überprüft: behoben, verbessert, unverändert oder verschlechtert.</p>
+      </details>
+      <details>
+        <summary>Was macht Network Doctor anders als ein Speedtest?</summary>
+        <p>Ein Speedtest liefert eine Zahl. Network Doctor misst zusätzlich die Latenz unter Last in beide Richtungen (Bufferbloat), Anfragenverluste, Upload- und Download-Sättigung sowie die Pfad-MTU, vergleicht die Sync-Rate deiner Leitung mit dem WLAN-Durchsatz am Messort und benennt die Ursache – mit gemessener Evidenz, einer Konfidenzangabe und geführten A/B-Tests zur Eingrenzung.</p>
+      </details>
+      <details>
+        <summary>Auf welchen Geräten läuft die App – und in welcher Sprache?</summary>
+        <p>Network Doctor läuft auf iPhone und iPad mit iOS 18 oder neuer. Deutsch ist die Hauptsprache, eine englische Übersetzung der Oberfläche ist enthalten. Eine Android-Version ist für Version 1 nicht geplant.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta wrap">
+    <span class="soon-big">Bald im App Store</span>
+    <p>Für iPhone und iPad mit iOS 18 oder neuer.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="imprint">
+        <h4>Impressum</h4>
+        <div class="placeholder">
+          Platzhalter – vor Veröffentlichung durch ein vollständiges Impressum ersetzen:<br>
+          Konrad Kern · [Straße und Hausnummer] · [PLZ und Ort] · [E-Mail-Adresse]
+        </div>
+      </div>
+      <div>
+        <h4>Network Doctor</h4>
+        <p>Deterministische Netzwerk-Diagnose<br>für dein Zuhause.</p>
+      </div>
+    </div>
+    <p class="legal">© 2026 Konrad Kern. Alle Rechte vorbehalten. Apple, iPhone, iPad und App Store sind Marken der Apple Inc. FRITZ!Box ist eine Marke der AVM GmbH. Alle weiteren Produktnamen sind Marken ihrer jeweiligen Inhaber.</p>
+  </div>
+</footer>
+
+</body>
+</html>

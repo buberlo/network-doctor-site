@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Doctor – Datenschutzerklärung</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f7f9f9; --card:#fff; --text:#16282c; --muted:#56696d; --border:#dbe5e6; --accent:#0d707f; }
+  @media (prefers-color-scheme: dark){ :root{ --bg:#0e1516; --card:#152022; --text:#e7eeef; --muted:#9db0b3; --border:#25383b; --accent:#3fb6c6; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; margin:0 0 4px; }
+  h2 { font-size:1.15rem; margin:36px 0 10px; }
+  .lead { color:var(--muted); margin:0 0 8px; }
+  .updated { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+  p, li { color:var(--text); }
+  ul { padding-left:22px; }
+  a { color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-top:20px; }
+  footer { color:var(--muted); font-size:.85rem; margin-top:48px; border-top:1px solid var(--border); padding-top:18px; }
+  .en { color:var(--muted); font-size:.92rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Datenschutzerklärung</h1>
+  <p class="lead">Network Doctor – Netzwerk-Diagnose für iPhone und iPad</p>
+  <p class="updated">Stand: Juli 2026</p>
+
+  <div class="card">
+    <p><strong>Kurzfassung:</strong> Network Doctor ist lokal zuerst. Es gibt kein Konto, kein Tracking, keine Werbung und keine Drittanbieter-SDKs. Messergebnisse bleiben auf deinem Gerät. Nur wenn du die optionale Cloud-Analyse ausdrücklich aktivierst, verlassen anonymisierte Messwerte – ohne Netzwerknamen und ohne Adressen – dein Gerät.</p>
+  </div>
+
+  <h2>Verantwortlicher</h2>
+  <p>Konrad Kern. Kontakt für Datenschutzanfragen: <a href="mailto:kern.konrad@gmail.com">kern.konrad@gmail.com</a></p>
+
+  <h2>Welche Daten die App verarbeitet</h2>
+  <ul>
+    <li><strong>Messwerte deines Netzwerks</strong> (Latenz, Verluste, Durchsatz, Pfad-MTU, Zugangsart, Router-Modell). Sie werden lokal auf dem Gerät gespeichert (SwiftData) und für Verlauf und Trends genutzt.</li>
+    <li><strong>WLAN-Name und Zugangspunkt</strong>: Werden nur lokal ausgewertet, um den bedienten Zugangspunkt zu bestimmen. Sie werden nicht übertragen.</li>
+    <li><strong>Router-Kommunikation</strong>: Die App spricht direkt und ausschließlich innerhalb deines Heimnetzes mit dem Router. Diese Kommunikation verlässt dein Netz nicht.</li>
+  </ul>
+
+  <h2>Standort-Berechtigung</h2>
+  <p>iOS gibt den WLAN-Namen nur an Apps heraus, die über die Standort-Berechtigung verfügen. Die App nutzt den Standort ausschließlich zu diesem Zweck. Dein Standort wird weder gespeichert noch übertragen.</p>
+
+  <h2>Optionale Cloud-Analyse</h2>
+  <p>Die Cloud-Analyse ist ab Werk ausgeschaltet. Aktivierst du sie und trägst eine Backend-Adresse ein, werden ausschließlich <em>anonymisierte</em> Messwerte an diesen Dienst gesendet, um eine sprachliche Einschätzung zu erstellen. Nicht übertragen werden: Netzwerknamen (SSID/BSSID), lokale und öffentliche IP-Adressen, Router-Hostnamen und Gerätenamen. Den exakten Inhalt der Übertragung kannst du vor dem Senden in der App ansehen. Die Verarbeitung erfolgt über die Anthropic-API (Claude); es werden keine Netzwerk-Identifikatoren übermittelt.</p>
+
+  <h2>Was die App nicht tut</h2>
+  <ul>
+    <li>Keine Erfassung von Paketinhalten, Browserverlauf, DNS-Verlauf oder App-Datenverkehr.</li>
+    <li>Kein Nutzerkonto, kein Login.</li>
+    <li>Keine Analyse- oder Werbe-SDKs, kein Tracking über Apps oder Websites hinweg.</li>
+    <li>Keine Weitergabe von Daten an Dritte zu Werbezwecken.</li>
+  </ul>
+
+  <h2>Optionale Diagnosedaten</h2>
+  <p>Du kannst in den Einstellungen die Erfassung von System-Diagnosedaten (Apple MetricKit) aktivieren. Diese Berichte werden lokal gespeichert und nur auf deine Initiative über das Teilen-Menü geteilt.</p>
+
+  <h2>Deine Rechte</h2>
+  <p>Da die Daten lokal auf deinem Gerät liegen, kannst du sie jederzeit durch Löschen der App oder der einzelnen Einträge entfernen. Für Anfragen nach der DSGVO erreichst du uns unter der oben genannten Adresse.</p>
+
+  <h2 class="en">English summary</h2>
+  <p class="en">Network Doctor is local-first: no account, no tracking, no third-party SDKs. Measurements stay on your device. Location permission is used only so iOS reveals the Wi-Fi name locally; your location is never stored or transmitted. The optional cloud analysis is off by default and, when enabled, transmits only anonymized measurements — never network names or addresses — which you can preview in the app before sending. Contact: kern.konrad@gmail.com</p>
+
+  <footer>Network Doctor · Diese Seite dient als Datenschutzerklärung für die iOS-App.</footer>
+</main>
+</body>
+</html>
